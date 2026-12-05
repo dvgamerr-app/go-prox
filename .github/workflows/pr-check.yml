@@ -17,7 +17,7 @@ concurrency:
 jobs:
   ci:
     name: Build and Tests
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     timeout-minutes: 25
     permissions:
       contents: read
@@ -39,6 +39,7 @@ jobs:
       - name: Install Go dependencies
         run: go mod download
       - name: Run tests
+        shell: bash
         run: |-
           set -o pipefail
           go test -json -count=1 ./... | tee go-results.json
